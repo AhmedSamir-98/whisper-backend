@@ -11,7 +11,11 @@ import questionRoutes from './routes/questionRoutes.js';
 import feedRoutes from './routes/feedRoutes.js';
 import dns from 'node:dns';
 
-dns.setServers(['8.8.8.8', '1.1.1.1']);
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch (e) {
+  console.log('DNS setServers not supported/needed in this environment.');
+}
 
 
 const app = express();
