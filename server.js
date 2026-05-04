@@ -40,9 +40,8 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 3000;
 
 await connectDB();
-// app.listen(PORT, () => console.log(`whisper listening on ${PORT}`));
+app.listen(PORT, () => console.log(`whisper listening on ${PORT}`));
 
 
-// بدلاً من app.listen، استخدم Deno.serve
-Deno.serve({ port: Number(PORT) || 8000 }, app);
+// Deno.serve({ port: Number(PORT) || 8000 }, app);
 
