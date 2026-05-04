@@ -11,13 +11,12 @@ function clearAuth() {
 }
 
 async function api(method, path, { body, auth = false } = {}) {
-  const BASE_URL = 'https://whisper-backend-byqdy3ta0pd5.ahmedsamirnikeadid-9817.deno.net';
   const headers = { 'Content-Type': 'application/json' };
   if (auth) {
     const t = getToken();
     if (t) headers.Authorization = `Bearer ${t}`;
   }
-  const res = await fetch(BASE_URL + path, {
+  const res = await fetch(path, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
