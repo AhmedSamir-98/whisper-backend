@@ -12,9 +12,9 @@ import feedRoutes from './routes/feedRoutes.js';
 import dns from 'node:dns';
 
 try {
-  dns.setServers(['8.8.8.8', '1.1.1.1']);
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
 } catch (e) {
-  console.log('DNS setServers not supported/needed in this environment.');
+    console.log('DNS setServers not supported/needed in this environment.');
 }
 
 
@@ -40,4 +40,9 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 3000;
 
 await connectDB();
-app.listen(PORT, () => console.log(`whisper listening on ${PORT}`));
+// app.listen(PORT, () => console.log(`whisper listening on ${PORT}`));
+
+
+// بدلاً من app.listen، استخدم Deno.serve
+Deno.serve({ port: Number(PORT) || 8000 }, app);
+
